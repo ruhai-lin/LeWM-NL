@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lewm-nl"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "imageio[ffmpeg]>=2.34",
+  "pillow>=10",
+  "playground",
+]
+
+[tool.uv.sources]
+playground = { path = "references/mujoco_playground", editable = true }
+
+[project.scripts]
+play_vinl = "scripts.play_vinl:main"
+
+[project.optional-dependencies]
+cuda = [
+  "jax[cuda12]",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["envs", "scripts"]
