@@ -131,20 +131,33 @@ class BarkourNavigation(barkour_joystick.Joystick):
             )
 
     def command_to_goal(self, data: mjx.Data) -> jax.Array:
+        return self.command_to_xy(data, self.terrain.episode.goal)
+
+    def command_to_xy(self, data: mjx.Data, target_xy: tuple[float, float]) -> jax.Array:
         xy = data.qpos[:2]
-        goal = jp.array(self.terrain.episode.goal)
-        delta = goal - xy
+        target = jp.array(target_xy)
+        delta = target - xy
         distance = jp.linalg.norm(delta)
         desired_heading = jp.arctan2(delta[1], delta[0])
-        heading_error = _wrap_angle(desired_heading - _yaw_from_quat(data.qpos[3:7]))
-        lin_x = jp.clip(distance * 0.6, 0.0, 0.8)
-        yaw = jp.clip(heading_error * 1.5, -1.0, 1.0)
+        forward_heading = _wrap_angle(_yaw_from_quat(data.qpos[3:7]) + jp.pi)
+        heading_error = _wrap_angle(desired_heading - forward_heading)
+        alignment = jp.clip(jp.cos(heading_error), 0.0, 1.0)
+        lin_x = jp.clip(distance * 0.8, 0.0, 1.0) * alignment
+        yaw = jp.clip(heading_error * 2.0, -1.0, 1.0)
         lin_x = jp.where(distance < SUCCESS_RADIUS, 0.0, lin_x)
         yaw = jp.where(distance < SUCCESS_RADIUS, 0.0, yaw)
         return jp.array([lin_x, 0.0, yaw])
 
     def distance_to_goal(self, data: mjx.Data) -> jax.Array:
         return jp.linalg.norm(jp.array(self.terrain.episode.goal) - data.qpos[:2])
+
+    def state_with_command_obs(
+        self, state: mjx_env.State, command: jax.Array, rng: jax.Array
+    ) -> mjx_env.State:
+        info = dict(state.info)
+        info["command"] = command
+        obs = self._get_obs(state.data, info, state.obs, rng)
+        return state.replace(obs=obs, info=info)
 
 
 def heuristic_trot_action(step: int, command: jax.Array, action_size: int) -> jax.Array:

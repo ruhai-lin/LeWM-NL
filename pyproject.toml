@@ -8,6 +8,10 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
   "imageio[ffmpeg]>=2.34",
+  "jax==0.6.2",
+  "jaxlib==0.6.2",
+  "mujoco==3.6.0",
+  "mujoco-mjx==3.6.0",
   "pillow>=10",
   "playground",
 ]
@@ -16,11 +20,13 @@ dependencies = [
 playground = { path = "references/mujoco_playground", editable = true }
 
 [project.scripts]
+eval_vinl = "scripts.eval_vinl:main"
 play_vinl = "scripts.play_vinl:main"
+train_vinl = "scripts.train_vinl:main"
 
 [project.optional-dependencies]
 cuda = [
-  "jax[cuda12]",
+  "jax[cuda12]==0.6.2",
 ]
 
 [tool.hatch.build.targets.wheel]

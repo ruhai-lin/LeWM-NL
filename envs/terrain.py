@@ -42,6 +42,12 @@ class TerrainMap:
         y = (n_rows / 2.0 - row - 0.5) * self.cell_size
         return float(x), float(y)
 
+    def xy_to_cell(self, xy: tuple[float, float]) -> tuple[int, int]:
+        n_rows, n_cols = self.occupancy.shape
+        col = int(np.clip(xy[0] / self.cell_size + n_cols / 2.0, 0, n_cols - 1))
+        row = int(np.clip(n_rows / 2.0 - xy[1] / self.cell_size, 0, n_rows - 1))
+        return row, col
+
 
 def load_map(
     map_path: Path | str = DEFAULT_MAP,
