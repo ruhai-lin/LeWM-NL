@@ -7,11 +7,13 @@ name = "lewm-nl"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
+  "flax>=0.11",
   "imageio[ffmpeg]>=2.34",
   "jax==0.6.2",
   "jaxlib==0.6.2",
   "mujoco==3.6.0",
   "mujoco-mjx==3.6.0",
+  "optax>=0.2",
   "pillow>=10",
   "playground",
 ]
@@ -21,8 +23,23 @@ playground = { path = "references/mujoco_playground", editable = true }
 
 [project.scripts]
 eval_vinl = "scripts.eval_vinl:main"
+eval_locomotion = "scripts.eval_locomotion:main"
+eval_student_locomotion = "scripts.eval_student_locomotion:main"
+render_obstacle_plane = "scripts.render_obstacle_plane:main"
 play_vinl = "scripts.play_vinl:main"
+play_lewmnl = "scripts.play_lewmnl:main"
 train_vinl = "scripts.train_vinl:main"
+train_obstacle_curriculum = "scripts.train_obstacle_curriculum:main"
+collect_vinl_rollouts = "scripts.collect_vinl_rollouts:main"
+collect_obstacle_rollouts = "scripts.collect_obstacle_rollouts:main"
+collect_visual_nav_dataset = "scripts.collect_visual_nav_dataset:main"
+check_vinl_assets = "scripts.check_vinl_assets:main"
+generate_vinl_episodes = "scripts.generate_vinl_episodes:main"
+fetch_vinl_assets = "scripts.fetch_vinl_assets:main"
+train_lbc_vision = "scripts.train_lbc_vision:main"
+train_lewm = "scripts.train_lewm:main"
+train_lewm_actor = "scripts.train_lewm_actor:main"
+train_visual_nav = "scripts.train_visual_nav:main"
 
 [project.optional-dependencies]
 cuda = [

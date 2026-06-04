@@ -691,11 +691,13 @@ name = "lewm-nl"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "flax" },
     { name = "imageio", extra = ["ffmpeg"] },
     { name = "jax" },
     { name = "jaxlib" },
     { name = "mujoco" },
     { name = "mujoco-mjx" },
+    { name = "optax" },
     { name = "pillow" },
     { name = "playground" },
 ]
@@ -707,12 +709,14 @@ cuda = [
 
 [package.metadata]
 requires-dist = [
+    { name = "flax", specifier = ">=0.11" },
     { name = "imageio", extras = ["ffmpeg"], specifier = ">=2.34" },
     { name = "jax", specifier = "==0.6.2" },
     { name = "jax", extras = ["cuda12"], marker = "extra == 'cuda'", specifier = "==0.6.2" },
     { name = "jaxlib", specifier = "==0.6.2" },
     { name = "mujoco", specifier = "==3.6.0" },
     { name = "mujoco-mjx", specifier = "==3.6.0" },
+    { name = "optax", specifier = ">=0.2" },
     { name = "pillow", specifier = ">=10" },
     { name = "playground", editable = "references/mujoco_playground" },
 ]
